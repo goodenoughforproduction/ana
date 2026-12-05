@@ -1,0 +1,29 @@
+[package]
+name = "passport"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+resolver = "3"
+members = [
+  "application",
+  "domain", "http_rest_api",
+  "infrastructure", "interface_adapters",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+string_from = { path = "../../codeberg/string_from", version = "1.0.0" }
+thiserror = "2.0.20"
+# Define shared dependencies here
+tracing = "0.1.44"
+uuid = { version = "1.23.0", features = ["serde", "v4", "v7"] }
+async-trait = "0.1.89"
+
+[[bin]]
+name = "passport"
+path = "src/main.rs"

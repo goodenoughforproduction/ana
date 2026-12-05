@@ -1,5 +1,3 @@
-use thiserror;
-
 #[derive(thiserror::Error, Debug)]
 pub enum UserEntityError {
     #[error("user has no group associated")]

@@ -1,0 +1,10 @@
+[package]
+name = "interface_adapters"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+string_from = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }

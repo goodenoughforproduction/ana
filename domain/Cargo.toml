@@ -5,7 +5,7 @@ edition.workspace = true
 
 [dependencies]
 argon2 = { version = "0.5.3", features = ["std"] }
-async-trait = "0.1.89"
+async-trait = { workspace = true }
 email_address = "0.2.9"
 string_from = { workspace = true }
 thiserror = { workspace = true }
