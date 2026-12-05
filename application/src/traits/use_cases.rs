@@ -1,5 +1,7 @@
 mod create_new_group_usecase;
 mod create_new_user_usecase;
+mod get_password_engine_settings_usecase;
 
 pub use create_new_user_usecase::ExecuteCreateNewUserUseCase;
 pub use create_new_group_usecase::ExecuteCreateNewGroupUseCase;
+pub use get_password_engine_settings_usecase::ExecuteGetPasswordEngineSettingsUseCase;

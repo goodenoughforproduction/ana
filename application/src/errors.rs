@@ -11,3 +11,9 @@ pub enum CreateNewUserUseCaseError {
     #[error("error while we tried to persist the new user entity: {0}")]
     CouldNotPersistNewUserEntity(String),
 }
+
+#[derive(thiserror::Error, Debug)]
+pub enum GetPasswordEngineSettingsUseCaseError {
+    #[error("could not get the password engine settings: {0}")]
+    CouldNotGetPasswordEngineSettings(String),
+}
