@@ -1,0 +1,46 @@
+use std::vec;
+
+use crate::value_objects;
+
+#[derive(thiserror::Error, Debug)]
+pub enum UserEntityFactoryError {
+    #[error("incorrect username format: {0}")]
+    IncorrectUsernameFormat(String),
+}
+
+pub struct UserEntityFactory;
+
+impl UserEntityFactory {
+    fn build_new_user(
+        &self,
+        username: &str,
+        password: &str,
+    ) -> Result<crate::entities::UserEntity, UserEntityFactoryError> {
+        Ok(crate::entities::UserEntity {
+            id: crate::value_objects::UserID::default(),
+            username: match crate::value_objects::Username::new(
+                username.to_string(),
+            ) {
+                Err(e) => {
+                    return Err(
+                        UserEntityFactoryError::IncorrectUsernameFormat(
+                            e.to_string(),
+                        ),
+                    );
+                }
+                Ok(u) => u,
+            },
+            password: match crate::value_objects::UserPassword::new(password.to_string(), b64_salt_string, minimal_length, maximum_length) {
+                Err(e) => {
+                    return Err(
+                        UserEntityFactoryError::IncorrectUsernameFormat(
+                            e.to_string(),
+                        ),
+                    );
+                }
+                Ok(p) => p,
+            },
+            groups: vec![],
+        })
+    }
+}
